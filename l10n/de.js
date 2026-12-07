@@ -371,7 +371,7 @@ OC.L10N.register(
     "Ndebele, South; South Ndebele" : "Süd-Ndebele",
     "Navajo; Navaho" : "Navajo; Navaho",
     "Chichewa; Chewa; Nyanja" : "Chichewa; Chewa; Nyanja",
-    "Occitan (post 1500)" : "Okzitanisch",
+    "Occitan (post 1500)" : "Okzitanisch (nach 1500)",
     "Ojibwa" : "Ojibwe",
     "Oromo" : "Oromo",
     "Oriya" : "Oriya",
