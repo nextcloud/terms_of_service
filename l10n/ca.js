@@ -452,6 +452,7 @@ OC.L10N.register(
     "Existing terms of service" : "Condicions de servei existents",
     "I acknowledge that I have read and agree to the above terms of service" : "Reconec que he llegit i accepto aquests termes de servei",
     "Edit language {language} for region {country}" : "Edita la llengua {language} per a la regió {country}",
+    "Deleting …" : "S'està suprimint…",
     "Delete language {language} for region {country}" : "Suprimeix la llengua {language} per a la regió {country}"
 },
 "nplurals=2; plural=(n != 1);");
