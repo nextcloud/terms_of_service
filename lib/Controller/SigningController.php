@@ -7,6 +7,7 @@
 
 namespace OCA\TermsOfService\Controller;
 
+use OCA\TermsOfService\AuditLog\Operation;
 use OCA\TermsOfService\BackgroundJobs\CreateNotifications;
 use OCA\TermsOfService\Db\Entities\Signatory;
 use OCA\TermsOfService\Db\Mapper\SignatoryMapper;
@@ -74,6 +75,11 @@ class SigningController extends OCSController {
 		// Mark all notifications as processed …
 		$this->notificationsManager->markProcessed($notification);
 
+		$this->eventDispatcher->dispatchTyped(Operation::TermsSigned->event('Terms %s were signed by user %s', [
+			'termsId' => $termId,
+			'userId' => $this->userId,
+		]));
+
 		return new DataResponse();
 	}
 
@@ -117,6 +123,8 @@ class SigningController extends OCSController {
 
 		$event = $this->resetAllSignaturesEvent();
 		$this->eventDispatcher->dispatchTyped($event);
+
+		$this->eventDispatcher->dispatchTyped(Operation::SignaturesReset->event('All terms of service signatures were reset'));
 
 		return new DataResponse();
 	}
