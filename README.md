@@ -47,6 +47,17 @@ Default for `allow_ip_ranges` is none: ``
 ./occ config:app:set terms_of_service allow_ip_ranges --value '10.0.0.5,10.0.0.6'
 ```
 
+## Audit log
+
+With the `admin_audit` app enabled, the following actions are written to the audit log:
+
+| Operation | Logged when |
+| --- | --- |
+| `terms_of_service.terms.signed` | A logged-in user accepted terms. The terms id and user id are logged. |
+| `terms_of_service.terms.updated` | An admin created or updated terms in the admin settings or with `occ terms_of_service:term:set`. The terms id, country and language are logged, not the text. |
+| `terms_of_service.terms.deleted` | An admin deleted terms in the admin settings or with `occ terms_of_service:term:delete`, together with their signatures. |
+| `terms_of_service.signatures.reset` | An admin reset the signatures of all accounts, so everyone has to accept the terms again. |
+
 ## 🏗️ Development setup
 
 1. Clone the repository
