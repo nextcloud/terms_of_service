@@ -8,12 +8,15 @@ declare(strict_types=1);
  */
 namespace OCA\TermsOfService\Tests;
 
+use OCA\TermsOfService\AuditLog\Operation;
 use OCA\TermsOfService\Command\SetTermsCommand;
 use OCA\TermsOfService\Db\Entities\Terms;
 use OCA\TermsOfService\Db\Mapper\CountryMapper;
 use OCA\TermsOfService\Db\Mapper\LanguageMapper;
 use OCA\TermsOfService\Db\Mapper\TermsMapper;
 use OCA\TermsOfService\Exceptions\TermsNotFoundException;
+use OCP\EventDispatcher\IEventDispatcher;
+use OCP\Log\Audit\CriticalActionPerformedEvent;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Command\Command;
@@ -30,6 +33,7 @@ final class SetTermsCommandTest extends TestCase {
 	protected LanguageMapper&MockObject $languageMapper;
 	protected Input&MockObject $inputInterface;
 	protected ConsoleOutput&MockObject $outputInterface;
+	protected IEventDispatcher&MockObject $eventDispatcher;
 	protected SetTermsCommand $command;
 
 	protected function setUp(): void {
@@ -38,11 +42,13 @@ final class SetTermsCommandTest extends TestCase {
 		$this->languageMapper = $this->createMock(LanguageMapper::class);
 		$this->inputInterface = $this->createMock(Input::class);
 		$this->outputInterface = $this->createMock(ConsoleOutput::class);
+		$this->eventDispatcher = $this->createMock(IEventDispatcher::class);
 
 		$this->command = new SetTermsCommand(
 			$this->termsMapper,
 			$this->countryMapper,
 			$this->languageMapper,
+			$this->eventDispatcher,
 		);
 	}
 
@@ -76,6 +82,14 @@ final class SetTermsCommandTest extends TestCase {
 		$this->termsMapper->expects($this->once())
 			->method('update')
 			->with($terms);
+
+		$this->eventDispatcher->expects($this->once())
+			->method('dispatchTyped')
+			->willReturnCallback(function (CriticalActionPerformedEvent $event): void {
+				$this->assertSame('Terms %s for country %s and language %s were saved', $event->getLogMessage());
+				$this->assertSame(['termsId' => 1, 'countryCode' => 'us', 'languageCode' => 'en'], $event->getParameters());
+				$this->assertOperation(Operation::TermsUpdated, $event);
+			});
 
 		$result = $this->command->run($this->inputInterface, $this->outputInterface);
 		$this->assertSame(Command::SUCCESS, $result);
@@ -173,6 +187,8 @@ final class SetTermsCommandTest extends TestCase {
 			->method('getTermsForCountryCodeAndLanguageCode')
 			->with('invalid', 'en');
 
+		$this->eventDispatcher->expects($this->never())->method('dispatchTyped');
+
 		$result = $this->command->run($this->inputInterface, $this->outputInterface);
 		$this->assertSame(Command::FAILURE, $result);
 	}
@@ -229,5 +245,11 @@ final class SetTermsCommandTest extends TestCase {
 
 		$result = $this->command->run($this->inputInterface, $this->outputInterface);
 		$this->assertSame(Command::FAILURE, $result);
+	}
+
+	private function assertOperation(Operation $operation, CriticalActionPerformedEvent $event): void {
+		if (method_exists($event, 'getOperation')) {
+			$this->assertSame($operation->value, $event->getOperation());
+		}
 	}
 }

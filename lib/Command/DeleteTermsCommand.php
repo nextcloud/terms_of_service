@@ -7,11 +7,13 @@
 
 namespace OCA\TermsOfService\Command;
 
+use OCA\TermsOfService\AuditLog\Operation;
 use OCA\TermsOfService\Db\Mapper\CountryMapper;
 use OCA\TermsOfService\Db\Mapper\LanguageMapper;
 use OCA\TermsOfService\Db\Mapper\SignatoryMapper;
 use OCA\TermsOfService\Db\Mapper\TermsMapper;
 use OCA\TermsOfService\Exceptions\TermsNotFoundException;
+use OCP\EventDispatcher\IEventDispatcher;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
@@ -24,6 +26,7 @@ class DeleteTermsCommand extends Command {
 		protected CountryMapper $countryMapper,
 		protected LanguageMapper $languageMapper,
 		protected SignatoryMapper $signatoryMapper,
+		protected IEventDispatcher $eventDispatcher,
 	) {
 		parent::__construct();
 	}
@@ -74,6 +77,12 @@ class DeleteTermsCommand extends Command {
 
 		$this->termsMapper->delete($terms);
 		$this->signatoryMapper->deleteTerm($terms);
+
+		$this->eventDispatcher->dispatchTyped(Operation::TermsDeleted->event('Terms %s for country %s and language %s were deleted', [
+			'termsId' => $terms->getId(),
+			'countryCode' => $countryCode,
+			'languageCode' => $languageCode,
+		]));
 
 		return true;
 	}

@@ -7,11 +7,13 @@
 
 namespace OCA\TermsOfService\Command;
 
+use OCA\TermsOfService\AuditLog\Operation;
 use OCA\TermsOfService\Db\Entities\Terms;
 use OCA\TermsOfService\Db\Mapper\CountryMapper;
 use OCA\TermsOfService\Db\Mapper\LanguageMapper;
 use OCA\TermsOfService\Db\Mapper\TermsMapper;
 use OCA\TermsOfService\Exceptions\TermsNotFoundException;
+use OCP\EventDispatcher\IEventDispatcher;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
@@ -24,6 +26,7 @@ class SetTermsCommand extends Command {
 		protected TermsMapper $termsMapper,
 		protected CountryMapper $countryMapper,
 		protected LanguageMapper $languageMapper,
+		protected IEventDispatcher $eventDispatcher,
 	) {
 		parent::__construct();
 	}
@@ -90,5 +93,11 @@ class SetTermsCommand extends Command {
 		} else {
 			$this->termsMapper->insert($terms);
 		}
+
+		$this->eventDispatcher->dispatchTyped(Operation::TermsUpdated->event('Terms %s for country %s and language %s were saved', [
+			'termsId' => $terms->getId(),
+			'countryCode' => $countryCode,
+			'languageCode' => $languageCode,
+		]));
 	}
 }
