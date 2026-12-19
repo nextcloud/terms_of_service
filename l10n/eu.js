@@ -452,6 +452,7 @@ OC.L10N.register(
     "Existing terms of service" : "Uneko erabilera-baldintzak",
     "I acknowledge that I have read and agree to the above terms of service" : "Aitortzen dut goiko zerbitzu baldintzak irakurri eta onartzen ditudala",
     "Edit language {language} for region {country}" : "Editatu {language} hizkuntza {country} eskualderako",
+    "Deleting …" : "Ezabatzen …",
     "Delete language {language} for region {country}" : "Ezabatu {language} hizkuntza {country} eskualderako"
 },
 "nplurals=2; plural=(n != 1);");
