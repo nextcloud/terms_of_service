@@ -187,7 +187,7 @@ OC.L10N.register(
     "Russian Federation" : "Ryssland",
     "Rwanda" : "Rwanda",
     "Saint Barthélemy" : "S:t Barthélemy",
-    "Saint Helena, Ascension and Tristan da Cunha" : "Sankta Helena, Ascension och Tristan da Cunha",
+    "Saint Helena, Ascension and Tristan da Cunha" : "Sankt Helena, Ascension och Tristan da Cunha",
     "Saint Kitts and Nevis" : "S:t Kitts och Nevis",
     "Saint Lucia" : "S:t Lucia",
     "Saint Martin (French part)" : "Saint-Martin",
