@@ -1,7 +1,7 @@
 OC.L10N.register(
     "terms_of_service",
     {
-    "Global" : "سراسر جهان",
+    "Global" : "سراسری",
     "Afghanistan" : "افغانستان",
     "Åland Islands" : "جزایر آلند",
     "Albania" : "آلبانی",
@@ -434,11 +434,12 @@ OC.L10N.register(
     "Zhuang; Chuang" : "ژوانگ",
     "Chinese" : "چینی",
     "Zulu" : "زولو",
+    "You need to accept the Terms of service." : "باید شرایط خدمات را بپذیرید.",
     "Terms of service" : "شرایط استفاده",
     "Terms of service have been modified!" : "شرایط استفاده تغییر کرده است!",
     "You have to accept the newest version of the terms of service in order to be able to use this service." : "برای استفاده از این سرویس باید آخرین نسخه شرایط استفاده را بپذیرید.",
     "Requires users to accept the terms of service before accessing data." : "نیازمند پذیرش شرایط استفاده توسط کاربران قبل از دسترسی به داده‌ها",
-    "Requires users to accept the terms of service before accessing data.\nThis product includes GeoLite2 data created by MaxMind, available from [maxmind.com](http://www.maxmind.com)" : "نیازمند پذیرش شرایط استفاده توسط کاربران قبل از دسترسی به داده‌ها",
+    "Requires users to accept the terms of service before accessing data.\nThis product includes GeoLite2 data created by MaxMind, available from [maxmind.com](http://www.maxmind.com)" : "نیازمند پذیرش شرایط استفاده توسط کاربران قبل از دسترسی به داده‌ها.\nاین محصول شامل داده‌های GeoLite2 ساخته‌شده توسط MaxMind است که از [maxmind.com](http://www.maxmind.com) در دسترس است",
     "Loading …" : "در حال بارگذاری…",
     "Reset signatories & notify users" : "بازنشانی امضاکنندگان و اطلاع‌رسانی به کاربران",
     "Save terms" : "ذخیره شرایط",
@@ -458,7 +459,7 @@ OC.L10N.register(
     "We recommend resetting the signatories if legal changes were applied. For minor changes like fixing typos or correcting links, it could be left out, as it would otherwise require all users to accept the Terms of Service again." : "توصیه می‌کنیم در صورت اعمال تغییرات قانونی، امضاکنندگان را بازنشانی کنید. برای تغییرات جزئی مانند رفع اشتباهات تایپی یا تصحیح پیوندها، می‌توان از این کار صرف‌نظر کرد، زیرا در غیر این صورت نیاز است همه کاربران دوباره شرایط سرویس را بپذیرند.",
     "I acknowledge that I have read and agree to the above terms of service" : "تأیید می‌کنم که شرایط سرویس فوق را مطالعه کرده و با آن موافقم",
     "Edit language {language} for region {country}" : "ویرایش زبان {language} برای منطقه {country}",
-    "Deleting …" : "حذف…",
+    "Deleting …" : "در حال حذف…",
     "Delete language {language} for region {country}" : "حذف زبان {language} برای منطقه {country}"
 },
 "nplurals=2; plural=(n > 1);");
