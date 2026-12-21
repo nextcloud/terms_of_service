@@ -7,6 +7,7 @@
 
 namespace OCA\TermsOfService\Controller;
 
+use OCA\TermsOfService\AuditLog\Operation;
 use OCA\TermsOfService\BackgroundJobs\CreateNotifications;
 use OCA\TermsOfService\Checker;
 use OCA\TermsOfService\CountryDetector;
@@ -109,6 +110,10 @@ class TermsController extends OCSController {
 		$this->termsMapper->delete($terms);
 		$this->signatoryMapper->deleteTerm($terms);
 
+		$this->eventDispatcher->dispatchTyped(Operation::TermsDeleted->event('Terms %s were deleted', [
+			'termsId' => $id,
+		]));
+
 		return new DataResponse();
 	}
 
@@ -157,6 +162,12 @@ class TermsController extends OCSController {
 
 		$event = $this->createTermsCreatedEvent();
 		$this->eventDispatcher->dispatchTyped($event);
+
+		$this->eventDispatcher->dispatchTyped(Operation::TermsUpdated->event('Terms %s for country %s and language %s were saved', [
+			'termsId' => $terms->getId(),
+			'countryCode' => $countryCode,
+			'languageCode' => $languageCode,
+		]));
 
 		return new DataResponse($terms->jsonSerialize());
 	}

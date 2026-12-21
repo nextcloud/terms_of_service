@@ -8,6 +8,7 @@ declare(strict_types=1);
  */
 namespace OCA\TermsOfService\Tests;
 
+use OCA\TermsOfService\AuditLog\Operation;
 use OCA\TermsOfService\Command\DeleteTermsCommand;
 use OCA\TermsOfService\Db\Entities\Terms;
 use OCA\TermsOfService\Db\Mapper\CountryMapper;
@@ -15,6 +16,8 @@ use OCA\TermsOfService\Db\Mapper\LanguageMapper;
 use OCA\TermsOfService\Db\Mapper\SignatoryMapper;
 use OCA\TermsOfService\Db\Mapper\TermsMapper;
 use OCA\TermsOfService\Exceptions\TermsNotFoundException;
+use OCP\EventDispatcher\IEventDispatcher;
+use OCP\Log\Audit\CriticalActionPerformedEvent;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Command\Command;
@@ -32,6 +35,7 @@ final class DeleteTermsCommandTest extends TestCase {
 	protected SignatoryMapper&MockObject $signatoryMapper;
 	protected Input&MockObject $inputInterface;
 	protected ConsoleOutput&MockObject $outputInterface;
+	protected IEventDispatcher&MockObject $eventDispatcher;
 	protected DeleteTermsCommand $command;
 
 	protected function setUp(): void {
@@ -41,12 +45,14 @@ final class DeleteTermsCommandTest extends TestCase {
 		$this->signatoryMapper = $this->createMock(SignatoryMapper::class);
 		$this->inputInterface = $this->createMock(Input::class);
 		$this->outputInterface = $this->createMock(ConsoleOutput::class);
+		$this->eventDispatcher = $this->createMock(IEventDispatcher::class);
 
 		$this->command = new DeleteTermsCommand(
 			$this->termsMapper,
 			$this->countryMapper,
 			$this->languageMapper,
 			$this->signatoryMapper,
+			$this->eventDispatcher,
 		);
 	}
 
@@ -69,6 +75,7 @@ final class DeleteTermsCommandTest extends TestCase {
 			->willReturn(true);
 
 		$terms = new Terms();
+		$terms->setId(4);
 
 		$this->termsMapper->expects($this->once())
 			->method('getTermsForCountryCodeAndLanguageCode')
@@ -82,6 +89,14 @@ final class DeleteTermsCommandTest extends TestCase {
 		$this->signatoryMapper->expects($this->once())
 			->method('deleteTerm')
 			->with($terms);
+
+		$this->eventDispatcher->expects($this->once())
+			->method('dispatchTyped')
+			->willReturnCallback(function (CriticalActionPerformedEvent $event): void {
+				$this->assertSame('Terms %s for country %s and language %s were deleted', $event->getLogMessage());
+				$this->assertSame(['termsId' => 4, 'countryCode' => 'us', 'languageCode' => 'en'], $event->getParameters());
+				$this->assertOperation(Operation::TermsDeleted, $event);
+			});
 
 		$result = $this->command->run($this->inputInterface, $this->outputInterface);
 		$this->assertSame(Command::SUCCESS, $result);
@@ -152,6 +167,8 @@ final class DeleteTermsCommandTest extends TestCase {
 		$this->signatoryMapper->expects($this->never())
 			->method('deleteTerm');
 
+		$this->eventDispatcher->expects($this->never())->method('dispatchTyped');
+
 		$result = $this->command->run($this->inputInterface, $this->outputInterface);
 		$this->assertSame(Command::FAILURE, $result);
 	}
@@ -219,5 +236,11 @@ final class DeleteTermsCommandTest extends TestCase {
 
 		$result = $this->command->run($this->inputInterface, $this->outputInterface);
 		$this->assertSame(Command::FAILURE, $result);
+	}
+
+	private function assertOperation(Operation $operation, CriticalActionPerformedEvent $event): void {
+		if (method_exists($event, 'getOperation')) {
+			$this->assertSame($operation->value, $event->getOperation());
+		}
 	}
 }
