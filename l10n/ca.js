@@ -184,7 +184,7 @@ OC.L10N.register(
     "Qatar" : "Qatar",
     "Réunion" : "Reunió",
     "Romania" : "Romania",
-    "Russian Federation" : "Federació rússa",
+    "Russian Federation" : "Federació Russa",
     "Rwanda" : "Ruanda",
     "Saint Barthélemy" : "Saint Barthélemy",
     "Saint Helena, Ascension and Tristan da Cunha" : "Santa Helena, Ascensió i Tristan da Cunha",
