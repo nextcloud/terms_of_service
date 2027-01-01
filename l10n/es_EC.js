@@ -439,6 +439,7 @@ OC.L10N.register(
     "You have to accept the newest version of the terms of service in order to be able to use this service." : "Debes aceptar la versión más reciente de los términos del servicio para poder usar este servicio.",
     "Requires users to accept the terms of service before accessing data." : "Requiere que los usuarios acepten los términos del servicio antes de acceder a los datos.",
     "Requires users to accept the terms of service before accessing data.\nThis product includes GeoLite2 data created by MaxMind, available from [maxmind.com](http://www.maxmind.com)" : "Requiere que los usuarios acepten los términos del servicio antes de acceder a los datos.\n      Este producto incluye datos GeoLite2 creados por MaxMind, disponibles en [maxmind.com](http://www.maxmind.com)",
+    "Loading …" : "Cargando …",
     "Ensure that all fields are filled" : "Asegúrate de que todos los campos estén completos",
     "Terms saved successfully!" : "¡Términos guardados con éxito!",
     "All signatories reset!" : "¡Todas las firmas restablecidas!",
